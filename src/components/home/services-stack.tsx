@@ -44,7 +44,8 @@ function useStack() {
       frame = 0
       const header = document.querySelector("header")
       el.style.setProperty("--hh", `${header?.offsetHeight ?? 80}px`)
-      const cards = Array.from(el.children) as HTMLElement[]
+      // the cards only (the list ends with an empty spacer)
+      const cards = (Array.from(el.children) as HTMLElement[]).filter((c) => c.querySelector("article"))
       const off = !desktop.matches || calm.matches
       cards.forEach((card, i) => {
         if (off) {
@@ -93,11 +94,11 @@ export function ServicesStack({ t, locale }: { t: T; locale: Locale }) {
   const total = serviceKeys.length
 
   return (
-    <section id="services" aria-labelledby="services-title" className="py-12 lg:pt-8 lg:pb-20">
+    <section id="services" aria-labelledby="services-title" className="py-12 lg:pt-8 lg:pb-4">
       <PageContainer>
         <HomeHeading id="services-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
-        <ol ref={list} className="mt-12 grid gap-5 [--hh:80px] lg:mt-14 lg:gap-0">
+        <ol ref={list} className="mt-12 grid gap-5 [--hh:80px] lg:mt-14 lg:gap-10">
           {serviceKeys.map((key, i) => {
             const item = t.items[key]
             const Icon = navIcons[key]
@@ -107,8 +108,10 @@ export function ServicesStack({ t, locale }: { t: T; locale: Locale }) {
               <li
                 key={key}
                 // sticky under the header, each card a step lower so the edges of the ones behind stay visible
-                style={{ "--i": i } as React.CSSProperties}
-                className="lg:sticky lg:top-[calc(var(--hh)+1.5rem+var(--i)*1.25rem)] lg:pb-10 lg:last:pb-0"
+                style={{ "--i": i, "--n": total } as React.CSSProperties}
+// A sticky card is held only while the list goes on. Each card's box ends at the same line (front cards
+                // sit lower, so they get less padding), so all four let go together, after the spacer below.
+                className="lg:sticky lg:top-[calc(var(--hh)+1.5rem+var(--i)*1.25rem)] lg:pb-[calc((var(--n)-1-var(--i))*1.25rem)]"
               >
                 <article
                   className={cn(
@@ -170,6 +173,8 @@ export function ServicesStack({ t, locale }: { t: T; locale: Locale }) {
               </li>
             )
           })}
+          {/* scroll room: the last card lands, the full stack rests a moment, then it leaves */}
+          <li aria-hidden className="hidden h-[min(40svh,20rem)] lg:block" />
         </ol>
       </PageContainer>
     </section>
