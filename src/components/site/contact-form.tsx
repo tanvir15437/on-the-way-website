@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Check, ChevronDown } from "lucide-react"
 import { toast } from "sonner"
-import { isValidPhone } from "@/components/auth/fields"
+import { isValidPhone } from "@/lib/phone"
 import { PillButton } from "@/components/site/kit"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { describe, Field, fieldClass } from "./form-kit"
