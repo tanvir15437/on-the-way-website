@@ -1,5 +1,6 @@
 import { BadgeCheck, ChevronDown, Lock, MessageCircle, Search, SlidersHorizontal } from "lucide-react"
 import { AvatarPhoto, type DummyPerson } from "@/components/shared/avatar-photo"
+import { MemberSwap } from "@/components/site/account"
 import { CheckCircle, GhostPillLink, HomeHeading, PageContainer, PillLink } from "@/components/site/kit"
 import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
@@ -135,14 +136,32 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white">
                 <Lock aria-hidden className="size-5" />
               </span>
-              <div className="flex-1">
-                <p className="font-semibold text-ink">{t.lockedTitle}</p>
-                <p className="mt-1 text-14 text-body">{t.lockedDesc}</p>
-              </div>
-              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                <PillLink href={href(locale, "register")}>{t.register}</PillLink>
-                <GhostPillLink href={href(locale, "login")}>{t.login}</GhostPillLink>
-              </div>
+              {/* members (demo session) get a way in instead of the sign-up ask */}
+              <MemberSwap
+                guest={
+                  <>
+                    <div className="flex-1">
+                      <p className="font-semibold text-ink">{t.lockedTitle}</p>
+                      <p className="mt-1 text-14 text-body">{t.lockedDesc}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                      <PillLink href={href(locale, "register")}>{t.register}</PillLink>
+                      <GhostPillLink href={href(locale, "login")}>{t.login}</GhostPillLink>
+                    </div>
+                  </>
+                }
+                member={
+                  <>
+                    <div className="flex-1">
+                      <p className="font-semibold text-ink">{t.member.title}</p>
+                      <p className="mt-1 text-14 text-body">{t.member.desc}</p>
+                    </div>
+                    <PillLink href={href(locale, "forYou")} className="shrink-0">
+                      {t.member.cta}
+                    </PillLink>
+                  </>
+                }
+              />
             </div>
           </div>
         </div>

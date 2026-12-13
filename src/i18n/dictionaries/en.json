@@ -71,7 +71,23 @@
       "find": "Find",
       "earn": "Earn with OnTheWay"
     },
-    "postTask": "Post a task"
+    "postTask": "Post a task",
+    "account": {
+      "menu": "Your account",
+      "signedIn": "Logged in as {name}",
+      "dashboard": "Dashboard",
+      "myPosts": "My posts",
+      "myOffers": "My offers",
+      "messages": "Messages",
+      "notifications": "Notifications",
+      "wallet": "Wallet",
+      "logout": "Log out",
+      "loggedOut": "You're logged out.",
+      "cta": "Dashboard",
+      "welcome": "Welcome back, {name}.",
+      "welcomeText": "Your bookings, offers and messages are in your dashboard.",
+      "newPost": "New post"
+    }
   },
   "footer": {
     "tagline": "Verified people, already going your way.",
@@ -118,7 +134,8 @@
         "seats": "1 seat left"
       },
       "pause": "Pause background",
-      "play": "Play background"
+      "play": "Play background",
+      "memberCta": "Post what you need"
     },
     "routes": {
       "title": "Popular routes and tasks",
@@ -265,7 +282,12 @@
           "tag": "2 seats",
           "time": "2 hr ago"
         }
-      ]
+      ],
+      "member": {
+        "title": "You're logged in",
+        "desc": "See every post that fits you, ranked by match, in your dashboard.",
+        "cta": "Open For you"
+      }
     },
     "how": {
       "eyebrow": "How it works",
@@ -439,7 +461,9 @@
       "title": "Join the people already going your way",
       "subtitle": "Free to join. Verified members only.",
       "primary": "Create free account",
-      "secondary": "Log in"
+      "secondary": "Log in",
+      "memberPrimary": "Go to dashboard",
+      "memberSecondary": "New post"
     }
   },
   "status": {
@@ -1583,13 +1607,13 @@
       "priceHint": "You can still agree on a different price in the chat.",
       "submit": "Post task",
       "loginNote": "You'll log in before your task goes live.",
-      "demo": "Demo only. Tasks are not posted yet.",
       "errors": {
         "category": "Choose a kind of task.",
         "title": "Write a short title.",
         "area": "Enter the area.",
         "price": "Enter a price of at least 50 tk."
-      }
+      },
+      "memberNote": "You'll check it once more in your dashboard, then it goes live."
     },
     "preview": {
       "title": "Price preview",

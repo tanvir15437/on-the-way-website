@@ -5,6 +5,7 @@ import { LanguageSwitch } from "@/components/shared/language-switch"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { HeaderAccount, MemberWelcome } from "./account"
 import { DesktopNav } from "./desktop-nav"
 import { HeaderShell } from "./header-shell"
 import { Logo } from "./logo"
@@ -36,12 +37,26 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
     login: { label: n.login, href: l("login") },
     register: { label: n.register, href: l("register") },
     cta: { label: n.cta, href: l("register") },
+    account: {
+      menu: n.account.menu,
+      signedIn: n.account.signedIn,
+      cta: n.account.cta,
+      dashboard: l("dashboard"),
+      logout: n.account.logout,
+      loggedOut: n.account.loggedOut,
+      welcome: n.account.welcome,
+      welcomeText: n.account.welcomeText,
+      newPost: l("newPost"),
+      newPostLabel: n.account.newPost,
+      links: (["dashboard", "myPosts", "myOffers", "messages", "notifications", "wallet"] as const).map((k) => ({ label: n.account[k], href: l(k) })),
+    },
     menu: n.menu,
     closeMenu: n.closeMenu,
   }
 }
 
 /**
+ * Logged-in members (demo session) see their account menu and "Dashboard" in place of Log in and the CTA.
  * Mobile (<768): logo · [EN · Log in · ☰]
  * Tablet (768–1023): logo · [Services · Find · English · CTA · ☰]
  * Desktop (≥1024): logo · [Services · Find · How it works · Safety · English · Log in · CTA]
@@ -73,18 +88,26 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             shortLabel={t.common.switchLanguageShort}
             className="rounded-full px-3.5 text-16 font-medium has-data-[icon=inline-start]:pl-3.5"
           />
-          <Button asChild variant="ghost" className="rounded-full px-3.5 text-16 font-medium md:hidden lg:inline-flex">
-            <Link href={nav.login.href}>{nav.login.label}</Link>
-          </Button>
-          <PillLink href={nav.cta.href} className="ml-2 hidden md:inline-flex">
-            {nav.cta.label}
-          </PillLink>
+          <HeaderAccount
+            nav={nav}
+            guest={
+              <>
+                <Button asChild variant="ghost" className="rounded-full px-3.5 text-16 font-medium md:hidden lg:inline-flex">
+                  <Link href={nav.login.href}>{nav.login.label}</Link>
+                </Button>
+                <PillLink href={nav.cta.href} className="ml-2 hidden md:inline-flex">
+                  {nav.cta.label}
+                </PillLink>
+              </>
+            }
+          />
           <MobileMenu
             nav={nav}
             languageSwitch={<LanguageSwitch current={locale} label={t.common.switchLanguage} />}
           />
         </div>
       </div>
+      <MemberWelcome nav={nav} />
     </HeaderShell>
   )
 }

@@ -2,6 +2,7 @@ import { BadgeCheck, CircleCheck, MessageCircle, Route } from "lucide-react"
 import { AvatarPhoto, type DummyPerson } from "@/components/shared/avatar-photo"
 import { HeroSlides } from "@/components/home/hero-slides"
 import { GhostPillLink, PageContainer, PillLink } from "@/components/site/kit"
+import { MemberSwap } from "@/components/site/account"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
@@ -39,9 +40,18 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
             </h1>
             <p className="mt-6 max-w-xl text-18 text-body">{t.subtitle}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <PillLink href={href(locale, "register")} tone="vivid">
-                {t.ctaPrimary}
-              </PillLink>
+              <MemberSwap
+                guest={
+                  <PillLink href={href(locale, "register")} tone="vivid">
+                    {t.ctaPrimary}
+                  </PillLink>
+                }
+                member={
+                  <PillLink href={href(locale, "newPost")} tone="vivid">
+                    {t.memberCta}
+                  </PillLink>
+                }
+              />
               <GhostPillLink href={href(locale, "howItWorks")}>{t.ctaSecondary}</GhostPillLink>
             </div>
 

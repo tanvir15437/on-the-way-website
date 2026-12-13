@@ -3,13 +3,27 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 
 /**
  * Phones only. Appears after the hero scrolls away, hides again at the footer,
  * so the main action stays under the thumb without covering the footer links.
  */
-export function StickyCta({ label, href, heroId = "hero" }: { label: string; href: string; heroId?: string }) {
+export function StickyCta({
+  label,
+  href,
+  member,
+  heroId = "hero",
+}: {
+  label: string
+  href: string
+  /** What a logged-in member (demo session) sees instead, e.g. the dashboard. */
+  member?: { label: string; href: string }
+  heroId?: string
+}) {
+  const session = useSession()
+  const cta = session && member ? member : { label, href }
   const [pastHero, setPastHero] = useState(false)
   const [atFooter, setAtFooter] = useState(false)
 
@@ -41,7 +55,7 @@ export function StickyCta({ label, href, heroId = "hero" }: { label: string; hre
       )}
     >
       <Button asChild size="lg" className="w-full rounded-full bg-ink text-white hover:bg-ink/90" tabIndex={visible ? 0 : -1}>
-        <Link href={href}>{label}</Link>
+        <Link href={cta.href}>{cta.label}</Link>
       </Button>
     </div>
   )

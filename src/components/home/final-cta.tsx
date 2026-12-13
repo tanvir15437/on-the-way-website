@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { BadgeCheck } from "lucide-react"
 import { GhostPillLink, PageContainer, PillLink } from "@/components/site/kit"
+import { MemberSwap } from "@/components/site/account"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
@@ -26,12 +27,28 @@ export function FinalCta({ t, locale }: { t: Dictionary["home"]["finalCta"]; loc
               <BadgeCheck aria-hidden className="size-5 shrink-0 text-vivid-deep" /> {t.subtitle}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <PillLink href={href(locale, "register")} tone="dark">
-                {t.primary}
-              </PillLink>
-              <GhostPillLink href={href(locale, "login")} tone="light">
-                {t.secondary}
-              </GhostPillLink>
+              <MemberSwap
+                guest={
+                  <>
+                    <PillLink href={href(locale, "register")} tone="dark">
+                      {t.primary}
+                    </PillLink>
+                    <GhostPillLink href={href(locale, "login")} tone="light">
+                      {t.secondary}
+                    </GhostPillLink>
+                  </>
+                }
+                member={
+                  <>
+                    <PillLink href={href(locale, "dashboard")} tone="dark">
+                      {t.memberPrimary}
+                    </PillLink>
+                    <GhostPillLink href={href(locale, "newPost")} tone="light">
+                      {t.memberSecondary}
+                    </GhostPillLink>
+                  </>
+                }
+              />
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-xl shadow-black/10 lg:aspect-[5/4]">

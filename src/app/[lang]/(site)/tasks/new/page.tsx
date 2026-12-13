@@ -33,6 +33,7 @@ export default async function NewTaskPage() {
           <PostTaskForm
             t={p}
             locale={locale}
+            links={{ newPost: href(locale, "newPost"), register: href(locale, "register") }}
             popular={categorySlugs.map((s) => ({ label: t.categoryPages.items[s].name, href: href(locale, categoryRoute[s]) }))}
           />
         </PageContainer>

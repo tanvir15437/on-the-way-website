@@ -36,7 +36,7 @@ export default async function HomePage() {
       <Stories t={h.stories} exampleLabel={t.common.example} />
       <Faq t={h.faq} locale={locale} />
       <FinalCta t={h.finalCta} locale={locale} />
-      <StickyCta label={t.nav.cta} href={href(locale, "register")} />
+      <StickyCta label={t.nav.cta} href={href(locale, "register")} member={{ label: t.nav.account.cta, href: href(locale, "dashboard") }} />
     </div>
   )
 }

@@ -2,13 +2,14 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { ArrowRight, Info, Lightbulb } from "lucide-react"
-import { toast } from "sonner"
 import { PillButton } from "@/components/site/kit"
 import { BreakdownCard } from "@/components/site/sections"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { previewBreakdown } from "@/lib/money"
+import { useSession } from "@/lib/session"
 import { describe, Field, fieldClass } from "./form-kit"
 
 type T = Dictionary["postTask"]
@@ -21,17 +22,22 @@ const toLatin = (v: string) => v.replace(/[০-৯]/g, (d) => String("০১২�
 
 /**
  * Post a task: kind (pills), title, details, area, date, price, with a live price preview (price + 3%) beside it.
- * UI only until the tasks API exists; publishing will need a logged-in, verified account.
+ * Publishing happens in the merchant dashboard: a member goes to its New post page with the form filled in;
+ * a guest signs up first and lands there after (?next=). DEMO until the tasks API exists.
  */
 export function PostTaskForm({
   t,
   locale,
   popular,
+  links,
 }: {
   t: T
   locale: Locale
   popular: { label: string; href: string }[]
+  links: { newPost: string; register: string }
 }) {
+  const session = useSession()
+  const router = useRouter()
   const f = t.form
   const [price, setPrice] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -53,7 +59,23 @@ export function PostTaskForm({
       el?.focus()
       return
     }
-    toast(f.demo)
+    const date = String(data.get("date") ?? "")
+    const when = date ? new Date(`${date}T00:00`).toLocaleDateString(locale === "bn" ? "bn-BD" : "en-GB", { weekday: "short", day: "numeric", month: "short" }) : ""
+    const query = new URLSearchParams({
+      from: "web",
+      service: data.get("category") === "flat" ? "flat" : "tasks",
+      title: String(data.get("title")).trim(),
+      details: String(data.get("details") ?? "").trim(),
+      where: String(data.get("area")).trim(),
+      when,
+      price: String(amount),
+    })
+    const target = `${links.newPost}?${query}`
+    // the dashboard is another app: router.push does a full page load for its address
+    if (session) return router.push(target)
+    // a guest signs up first; the dashboard then opens the filled-in post (same app, so a path is enough)
+    const path = new URL(target, window.location.href)
+    router.push(`${links.register}?next=${encodeURIComponent(path.pathname + path.search)}`)
   }
 
   return (
@@ -113,7 +135,7 @@ export function PostTaskForm({
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <PillButton type="submit">{f.submit}</PillButton>
           <p className="flex items-center gap-2 text-14 text-body">
-            <Info aria-hidden className="size-4 shrink-0" /> {f.loginNote}
+            <Info aria-hidden className="size-4 shrink-0" /> {session ? f.memberNote : f.loginNote}
           </p>
         </div>
       </form>
