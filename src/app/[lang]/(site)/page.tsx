@@ -5,7 +5,8 @@ import { FinalCta } from "@/components/home/final-cta"
 import { HeroCinematic } from "@/components/home/hero-cinematic"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { Popular } from "@/components/home/popular"
-import { Services } from "@/components/home/services"
+// Services: stacked cards. To go back to the previous accordion, import { Services } from "@/components/home/services" instead.
+import { ServicesStack } from "@/components/home/services-stack"
 import { Stories } from "@/components/home/stories"
 import { Trust } from "@/components/home/trust"
 import { StickyCta } from "@/components/site/sticky-cta"
@@ -28,7 +29,7 @@ export default async function HomePage() {
     <div className="bg-white">
       <HeroCinematic t={h.hero} locale={locale} />
       <Popular t={h.routes} search={h.hero.search} services={t.nav.serviceItems} locale={locale} />
-      <Services t={h.services} locale={locale} />
+      <ServicesStack t={h.services} locale={locale} />
       <Board t={h.board} services={t.nav.serviceItems} locale={locale} />
       <HowItWorks t={h.how} locale={locale} />
       <Trust t={h.trust} locale={locale} />
