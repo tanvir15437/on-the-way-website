@@ -25,8 +25,8 @@ const themes: Record<ServiceKey, { card: string; sub: string; chip: string; pill
 
 /**
  * Scroll effects, written to CSS variables so React never re-renders on scroll:
- * - `--cover` on each card (0 → 1): how far the next card has slid over it. The card shrinks a little,
- *   tips back and darkens, so the stack reads as depth.
+ * - `--cover` on each card (0 → 1): how far the next card has slid over it. The card darkens (its width
+ *   stays the same, so the stacked edges line up).
  * - `--enter` on each card (0 → 1): how far it has risen into place. Its photo settles from a slight zoom.
  * Desktop only (the stack is sticky there); with reduced motion nothing moves.
  */
@@ -85,7 +85,7 @@ function useStack() {
 
 /**
  * Services as a stack of cards: on desktop each card sticks under the header, and the next one slides
- * up over it while the one below shrinks back. Phones and tablets show the cards one after another.
+ * up over it while the one below darkens. All cards keep the same width. Phones and tablets show the cards one after another.
  * (Previous design, a scroll-driven accordion: ./services.tsx.)
  */
 export function ServicesStack({ t, locale }: { t: T; locale: Locale }) {
@@ -108,12 +108,11 @@ export function ServicesStack({ t, locale }: { t: T; locale: Locale }) {
                 key={key}
                 // sticky under the header, each card a step lower so the edges of the ones behind stay visible
                 style={{ "--i": i } as React.CSSProperties}
-                className="lg:sticky lg:top-[calc(var(--hh)+1.5rem+var(--i)*1.25rem)] lg:pb-10 lg:[perspective:1600px] lg:last:pb-0"
+                className="lg:sticky lg:top-[calc(var(--hh)+1.5rem+var(--i)*1.25rem)] lg:pb-10 lg:last:pb-0"
               >
                 <article
                   className={cn(
-                    "relative grid overflow-hidden rounded-panel lg:h-[min(calc(100svh-var(--hh)-8rem),36rem)] lg:origin-top lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]",
-                    "lg:[transform:translateZ(0)_scale(calc(1-var(--cover,0)*0.06))_rotateX(calc(var(--cover,0)*4deg))] lg:will-change-transform",
+                    "relative grid overflow-hidden rounded-panel lg:h-[min(calc(100svh-var(--hh)-8rem),36rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]",
                     th.card,
                   )}
                 >
